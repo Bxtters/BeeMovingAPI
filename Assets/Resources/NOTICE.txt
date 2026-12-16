@@ -1,0 +1,4 @@
+MoveNet SinglePose Lightning, ONNX, for Unity Sentis.
+Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+Input name: input. Shape 1, 192, 192, 3. Float pixels from 0 to 255.
+Output shape 1, 1, 17, 3. Each keypoint is y, then x, then score.
