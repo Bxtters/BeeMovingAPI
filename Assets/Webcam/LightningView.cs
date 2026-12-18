@@ -43,6 +43,8 @@ public class LightningView : MonoBehaviour
     GUIStyle nameStyle;
     GUIStyle quietStyle;
     string status = "Waiting for the camera";
+    string trackingCaption = "Tracking.";
+    float captionStamp;
     bool tracked;
     bool calibrated;
     float lean;
@@ -239,7 +241,8 @@ public class LightningView : MonoBehaviour
         if (showCameraList) top += dropHeight;
         Rect panel = new Rect(card.x + 8f, top, card.width - 16f, PanelHeight);
         DrawSolid(panel, new Color(0.05f, 0.05f, 0.05f, 1f));
-        if (live != null && live.isPlaying && live.width > 16)
+        bool paint = Event.current == null || Event.current.type == EventType.Repaint;
+        if (paint && live != null && live.isPlaying && live.width > 16)
         {
             Rect picture = Fitted(panel, live.width / (float)live.height);
             Matrix4x4 saved = GUI.matrix;
@@ -368,7 +371,12 @@ public class LightningView : MonoBehaviour
         if (!string.IsNullOrEmpty(status)) return status;
         if (!tracked) return "Step back so your whole body is in the picture.";
         if (!calibrated) return "Stand still. It is learning your rest pose.";
-        return "Tracking. Lean " + lean.ToString("0.00");
+        if (Time.unscaledTime >= captionStamp)
+        {
+            captionStamp = Time.unscaledTime + 0.12f;
+            trackingCaption = "Tracking. Lean " + lean.ToString("0.00");
+        }
+        return trackingCaption;
     }
 
     void EnsureStyles()
